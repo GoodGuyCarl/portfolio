@@ -13,11 +13,17 @@ import SiteFooter from '@/components/SiteFooter.vue'
 import ProjectModal from '@/components/ProjectModal.vue'
 import ToastContainer from '@/components/ToastContainer.vue'
 import BackToTop from '@/components/BackToTop.vue'
+import { projects } from '@/data/projects'
+import { track } from '@/lib/analytics'
 
 const activeProjectKey = ref<string | null>(null)
 
 function openProject(key: string) {
 	activeProjectKey.value = key
+	track('project_open', {
+		project_id: key,
+		project_title: projects.find((p) => p.key === key)?.title ?? '',
+	})
 }
 
 function closeProject() {

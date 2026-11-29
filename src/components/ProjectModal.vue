@@ -125,6 +125,7 @@ onUnmounted(() => {
 								:src="project.img"
 								:alt="`${project.title} interface preview`"
 								class="h-48 w-full object-cover sm:h-56 md:h-64"
+								:class="project.imgPosition === 'top' ? 'object-top' : 'object-center'"
 							/>
 							<div v-else class="grid h-48 w-full place-items-center bg-ink sm:h-56 md:h-64">
 								<span
@@ -202,6 +203,25 @@ onUnmounted(() => {
 							<ul class="mt-2 flex flex-wrap gap-2">
 								<li v-for="s in project.stack" :key="s" class="tag">{{ s }}</li>
 							</ul>
+
+							<div v-if="project.gallery?.length" class="mt-6">
+								<h4
+									class="font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-ink-faint"
+								>
+									Screens
+								</h4>
+								<div class="mt-2 grid gap-3">
+									<img
+										v-for="screen in project.gallery"
+										:key="screen.src"
+										:src="screen.src"
+										:alt="screen.alt"
+										class="w-full rounded-lg border border-line"
+										loading="lazy"
+										decoding="async"
+									/>
+								</div>
+							</div>
 
 							<div class="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
 								<a
